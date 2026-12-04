@@ -27,6 +27,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(-
 input{font:inherit;font-size:18px;min-height:50px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--panel);color:var(--ink);width:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
@@ -59,7 +60,7 @@ section.view{display:none}section.view.on{display:block}
 .lead{color:var(--mute);margin:8px 0 22px;max-width:70ch}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,28px)}
 .grid{display:grid;gap:16px}
-.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
 label{display:block;font-weight:700;margin-bottom:6px}
 .hint{font-size:14px;color:var(--mute);font-weight:400}
@@ -67,12 +68,14 @@ label{display:block;font-weight:700;margin-bottom:6px}
 table{width:100%;border-collapse:collapse}
 th,td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
 th{font-size:15px;color:var(--mute);font-weight:700}
+@media(min-width:901px) and (max-width:1100px){th,td{padding:12px 7px}.st{white-space:normal;font-size:13px;padding:5px 9px}td .ic{width:28px;height:28px}}
+.stack td:first-child{padding-inline-start:0;font-size:17px}.stack td:first-child::before{display:none}
 .st{display:inline-block;font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px;white-space:nowrap}
 .st.ok{background:var(--okbg);color:var(--ok)}.st.bad{background:var(--badbg);color:var(--bad)}
 tr.bad td{background:var(--badbg)}
 .kpi .v{font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
 .kpi .l{color:var(--mute);font-size:15px;font-weight:600}
-.alert{border-radius:16px;padding:16px 20px;font-weight:700;font-size:18px;margin:0 0 18px;display:flex;gap:12px;align-items:center}
+.alert{border-radius:16px;padding:16px 20px;font-weight:700;font-size:18px;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}.alert>span{flex:1 1 240px}
 .alert.bad{background:var(--bad);color:light-dark(#fff,#2b0a0a)}.alert.ok{background:var(--okbg);color:var(--ok)}
 .ic{display:inline-block;vertical-align:middle;flex:none}
 h2 .ic{margin-right:12px;vertical-align:-6px}
@@ -83,9 +86,25 @@ h2 .ic{margin-right:12px;vertical-align:-6px}
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .alert.bad.ring{animation:shake .25s 4}
 .hero{display:flex;justify-content:center;margin:6px 0 10px}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:700;transition:transform .3s;z-index:9;max-width:92vw}
-#toast.on{transform:translateX(-50%)}
-@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute);font-size:14px;white-space:normal}.stack td:empty{display:none}}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:700;transition:transform .3s,visibility .3s;z-index:9;max-width:92vw}
+#toast{visibility:hidden}#toast.on{transform:translateX(-50%);visibility:visible}
+@media(max-width:600px){
+ .top{gap:10px 12px;padding:12px 16px}.top>svg{width:42px;height:42px}.brand{font-size:26px}.sub{font-size:13px}
+ .snd{margin-left:0;min-height:40px;font-size:14px}.note{font-size:13px;padding:6px 10px;flex:1 1 220px}
+ nav a{font-size:16px;padding:10px 14px}
+ .alert{font-size:16px;padding:14px 16px}.alert .btn2{margin-left:0;width:100%}
+ .qt th,.qt td{padding:10px 5px;font-size:14px}.qt .ic{display:none}
+ .st{white-space:normal}.kpi .v{font-size:30px}
+ .hero svg{width:190px;height:auto}
+ button{font-size:17px}.row button{flex:1 1 100%}
+}
+@media(max-height:520px) and (orientation:landscape){
+ nav{position:static}.top{padding-block:8px}.top>svg{width:40px;height:40px}.brand{font-size:26px}.sub{display:none}
+ .band{padding-block:20px}h2{font-size:26px}.hero svg{width:170px;height:auto}
+}
+@media(min-width:601px) and (max-width:900px){.note{flex:1 1 100%;margin-left:0;max-width:none}.top{row-gap:10px}}
+@media(max-width:600px){table{font-size:15px}}
+@media(max-width:900px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute);font-size:14px;white-space:normal}.stack td:empty{display:none}}
 </style>
 
 <main>
@@ -122,7 +141,7 @@ h2 .ic{margin-right:12px;vertical-align:-6px}
     <div class="card">
       <div class="hero" id="cake"></div>
       <h3 style="font-size:22px">Pastel Imperial de vainilla y frutos rojos <span class="hint">(40 porciones)</span></h3>
-      <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Concepto</th><th class="num">Estándar</th><th class="num">Actual</th></tr></thead><tbody id="cotBody"></tbody></table></div>
+      <div class="scroll" style="margin-top:12px"><table class="qt"><thead><tr><th>Concepto</th><th class="num">Estándar</th><th class="num">Actual</th></tr></thead><tbody id="cotBody"></tbody></table></div>
     </div>
     <div class="card" id="cotSide"></div>
   </div>
@@ -138,7 +157,7 @@ h2 .ic{margin-right:12px;vertical-align:-6px}
 <style>
 .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;align-items:end}
 input[type=range]{accent-color:var(--wine);min-height:44px;border:0;padding:0;background:none}
-.big{font-size:34px;font-weight:800;color:var(--wine);font-variant-numeric:tabular-nums}
+.big{display:block;font-size:34px;font-weight:800;color:var(--wine);font-variant-numeric:tabular-nums}
 .bars{display:grid;gap:14px;margin-top:8px}
 .bm{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;align-items:center}
 .bt{height:26px;border-radius:7px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:14px;font-weight:700;white-space:nowrap;transition:width .4s;min-width:4px}

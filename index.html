@@ -38,7 +38,7 @@ header{background:var(--wine2);color:#fbefe2}
 .note{margin-left:auto;font-size:14px;background:#ffffff1f;border:1px solid #ffffff40;padding:8px 12px;border-radius:10px;max-width:420px}
 nav{background:var(--wine);position:sticky;top:0;z-index:5;box-shadow:0 2px 10px #0003}
 nav .in{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:none}
-nav a{flex:none;color:#fbefe2;text-decoration:none;font-weight:700;font-size:18px;padding:12px 18px;border-radius:12px;min-height:48px}
+nav a{display:flex;align-items:center;gap:8px;flex:none;color:#fbefe2;text-decoration:none;font-weight:700;font-size:18px;padding:12px 18px;border-radius:12px;min-height:48px}
 nav a[aria-current=page]{background:#fbefe2;color:var(--wine2)}
 @media(max-width:600px){.note{margin-left:0;max-width:none}}
 </style>
@@ -46,11 +46,12 @@ nav a[aria-current=page]{background:#fbefe2;color:var(--wine2)}
   <div class="top">
     <svg width="54" height="54" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="34" width="44" height="18" rx="4" fill="#f7efe3"/><rect x="16" y="20" width="32" height="15" rx="4" fill="#e9c9a8"/><path d="M10 40c6 4 10-4 15 0s10-4 15 0 9-4 14 0" stroke="#b8862b" stroke-width="3" fill="none"/><rect x="31" y="9" width="3" height="11" rx="1" fill="#f7efe3"/><circle cx="32.5" cy="7" r="3" fill="#f0b74a"/><rect x="6" y="52" width="52" height="4" rx="2" fill="#e9c9a8"/></svg>
     <div><div class="brand">Pastelerías Esperancita</div><div class="sub">Control anticipante de costos de materia prima · Dirección de Finanzas</div></div>
+    <button type="button" class="snd" id="snd" aria-pressed="true"></button>
     <div class="note"><b>Nota:</b> Cifras ilustrativas del equipo. Aplicación simulada con fines académicos.</div>
   </div>
 </header>
 <nav aria-label="Secciones"><div class="in" id="tabs">
-  <a href="#registro">1. Registro diario</a><a href="#tablero">2. Tablero</a><a href="#cotizador">3. Cotizador</a><a href="#historial">4. Historial</a><a href="#simulacion">5. Simulación del caso</a><a href="#supuestos">Supuestos</a>
+  <a href="#registro" data-i="registro">1. Registro diario</a><a href="#tablero" data-i="tablero">2. Tablero</a><a href="#cotizador" data-i="cotizador">3. Cotizador</a><a href="#historial" data-i="historial">4. Historial</a><a href="#simulacion" data-i="simulacion">5. Simulación del caso</a><a href="#supuestos" data-i="supuestos">Supuestos</a>
 </div></nav>
 
 <style>
@@ -73,6 +74,15 @@ tr.bad td{background:var(--badbg)}
 .kpi .l{color:var(--mute);font-size:15px;font-weight:600}
 .alert{border-radius:16px;padding:16px 20px;font-weight:700;font-size:18px;margin:0 0 18px;display:flex;gap:12px;align-items:center}
 .alert.bad{background:var(--bad);color:light-dark(#fff,#2b0a0a)}.alert.ok{background:var(--okbg);color:var(--ok)}
+.ic{display:inline-block;vertical-align:middle;flex:none}
+h2 .ic{margin-right:12px;vertical-align:-6px}
+.ins{display:flex;align-items:center;gap:10px}
+.snd{background:#ffffff1f;border:1px solid #ffffff55;color:#fbefe2;font-size:15px;min-height:44px;padding:0 14px;display:flex;gap:8px;align-items:center}
+.snd[aria-pressed=false]{opacity:.6}
+.alert .btn2{margin-left:auto;background:#fff;color:#b3261e;border:0;min-height:44px;font-size:15px;padding:0 14px}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.alert.bad.ring{animation:shake .25s 4}
+.hero{display:flex;justify-content:center;margin:6px 0 10px}
 #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(140%);background:var(--ink);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:700;transition:transform .3s;z-index:9;max-width:92vw}
 #toast.on{transform:translateX(-50%)}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 8px;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mute);font-size:14px;white-space:normal}.stack td:empty{display:none}}
@@ -80,7 +90,7 @@ tr.bad td{background:var(--badbg)}
 
 <main>
 <section class="view band" id="v-registro">
-  <h2>Registro diario de costos</h2>
+  <h2 data-i="registro">Registro diario de costos</h2>
   <p class="lead">El director de finanzas captura cada día (unos 15 minutos) el precio pagado por cada insumo. Los campos se llenan con el último registro para que solo cambies lo que subió o bajó.</p>
   <form class="card" id="fReg" autocomplete="off">
     <div style="max-width:300px"><label for="fFecha">Fecha</label><input type="date" id="fFecha" required></div>
@@ -90,7 +100,7 @@ tr.bad td{background:var(--badbg)}
 </section>
 
 <section class="view band" id="v-tablero">
-  <h2>Tablero de control</h2>
+  <h2 data-i="tablero">Tablero de control</h2>
   <p class="lead" id="tabLead"></p>
   <div id="tabAlert"></div>
   <div class="grid g3" id="tabKpi" style="margin-bottom:18px"></div>
@@ -106,10 +116,11 @@ tr.bad td{background:var(--badbg)}
 @media(max-width:800px){.quote{grid-template-columns:1fr}}
 </style>
 <section class="view band" id="v-cotizador">
-  <h2>Cotizador para eventos</h2>
+  <h2 data-i="cotizador">Cotizador para eventos</h2>
   <p class="lead" id="cotLead"></p>
   <div class="quote">
     <div class="card">
+      <div class="hero" id="cake"></div>
       <h3 style="font-size:22px">Pastel Imperial de vainilla y frutos rojos <span class="hint">(40 porciones)</span></h3>
       <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Concepto</th><th class="num">Estándar</th><th class="num">Actual</th></tr></thead><tbody id="cotBody"></tbody></table></div>
     </div>
@@ -118,7 +129,7 @@ tr.bad td{background:var(--badbg)}
 </section>
 
 <section class="view band" id="v-historial">
-  <h2>Historial de registros</h2>
+  <h2 data-i="historial">Historial de registros</h2>
   <p class="lead">Variación de cada insumo contra su costo estándar a lo largo del tiempo. La línea punteada marca el umbral de alerta.</p>
   <div class="card"><div id="leg" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px"></div><div class="fig" style="position:relative;min-height:340px"><svg id="chart" style="position:absolute;inset:0;width:100%;height:100%" role="img" aria-label="Gráfica de variación de costos"></svg></div></div>
   <div class="card scroll" style="margin-top:18px"><table class="stack"><thead><tr><th>Fecha</th><th class="num">Costo insumos por pastel</th><th class="num">Variación total</th><th>Insumos en alerta</th><th></th></tr></thead><tbody id="hisBody"></tbody></table></div>
@@ -136,7 +147,7 @@ input[type=range]{accent-color:var(--wine);min-height:44px;border:0;padding:0;ba
 .concl{font-size:20px;font-weight:600;border-left:6px solid var(--gold);padding:8px 0 8px 16px;margin-top:18px}
 </style>
 <section class="view band" id="v-simulacion">
-  <h2>Simulación del caso: julio a octubre</h2>
+  <h2 data-i="simulacion">Simulación del caso: julio a octubre</h2>
   <p class="lead">¿Cuánto se pierde si el costo de la materia prima sube y nadie lo detecta a tiempo? Compara operar sin control contra el control anticipante con umbral de alerta.</p>
   <div class="card ctl">
     <div><label for="sAlza">Alza en el costo de insumos: <span class="big" id="sAlzaV"></span></label><input type="range" id="sAlza" min="0" max="25" step="0.5"></div>
@@ -152,7 +163,7 @@ input[type=range]{accent-color:var(--wine);min-height:44px;border:0;padding:0;ba
 </section>
 
 <section class="view band" id="v-supuestos">
-  <h2>Supuestos del equipo</h2>
+  <h2 data-i="supuestos">Supuestos del equipo</h2>
   <p class="lead">Todos los datos son editables. Al guardar, el tablero, el cotizador y la simulación se recalculan.</p>
   <form id="fSup" autocomplete="off">
     <div class="card grid g3" id="supCfg"></div>
@@ -206,10 +217,57 @@ function analyze(r){
   return{rows,std,act,vt,alerts:rows.filter(x=>x.al),alert:vt>S.cfg.umbral||rows.some(x=>x.al)}}
 function derived(){const std=stdCost(),pm=S.cfg.gasto/std,up=S.cfg.util/12/pm;return{std,pm,up,pv:std+S.cfg.otros+up}}
 
+/* --- Dibujos --- */
+const ICO={
+mantequilla:'<path d="M6 26l14-8 22 6-14 8z" fill="#fbe7a1"/><path d="M6 26v10l22 6V32z" fill="#f4cf55"/><path d="M28 32v10l14-8V24z" fill="#e2b734"/><path d="M6 30l22 6 14-8" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>',
+leche:'<path d="M15 14h18v28a2 2 0 0 1-2 2H17a2 2 0 0 1-2-2z" fill="#fff" stroke="#9fb6cf" stroke-width="2"/><path d="M15 14l4-7h10l4 7z" fill="#dbe7f3" stroke="#9fb6cf" stroke-width="2"/><rect x="21" y="3" width="6" height="4" rx="1" fill="#3b78c4"/><rect x="15" y="24" width="18" height="10" fill="#3b78c4"/><path d="M19 29c2-2 4 2 6 0s3-1 4 0" stroke="#fff" stroke-width="2" fill="none"/>',
+crema:'<path d="M14 24c-2-6 4-10 10-8 1-5 9-5 10 0 5-1 7 5 4 8z" fill="#fff8ef" stroke="#e7cdb5" stroke-width="2"/><path d="M8 26h32l-4 14a3 3 0 0 1-3 2H15a3 3 0 0 1-3-2z" fill="#c9416a"/><path d="M8 26h32" stroke="#7a1f3d" stroke-width="3"/><circle cx="24" cy="12" r="3" fill="#d6374f"/>',
+huevo:'<ellipse cx="18" cy="27" rx="9" ry="12" fill="#f3e3cc" stroke="#d6b88f" stroke-width="2"/><ellipse cx="31" cy="30" rx="9" ry="11" fill="#fff6ea" stroke="#d6b88f" stroke-width="2"/><ellipse cx="28" cy="25" rx="2.5" ry="4" fill="#fff" opacity=".9"/>',
+harina:'<path d="M12 14c4-3 20-3 24 0l3 26a3 3 0 0 1-3 3H12a3 3 0 0 1-3-3z" fill="#efe4d0" stroke="#c7b08b" stroke-width="2"/><path d="M14 14c0-4 3-8 10-8s10 4 10 8" fill="#efe4d0" stroke="#c7b08b" stroke-width="2"/><path d="M19 22c2 6 2 10 0 14M24 21v16M29 22c-2 6-2 10 0 14" stroke="#c9a24a" stroke-width="2" fill="none"/>',
+azucar:'<path d="M5 30l9-5 9 5-9 5z" fill="#fff"/><path d="M5 30v9l9 5v-9z" fill="#ece8f2"/><path d="M14 35v9l9-5v-9z" fill="#d7d1e3"/><path d="M23 30l9-5 9 5-9 5z" fill="#fff"/><path d="M23 30v9l9 5v-9z" fill="#ece8f2"/><path d="M32 35v9l9-5v-9z" fill="#d7d1e3"/><path d="M14 17l9-5 9 5-9 5z" fill="#fff"/><path d="M14 17v9l9 5v-9z" fill="#ece8f2"/><path d="M23 22v9l9-5v-9z" fill="#d7d1e3"/>'};
+const ico=(id,s)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 48 48" aria-hidden="true">${ICO[id]||'<circle cx="24" cy="24" r="16" fill="#e9c9a8"/>'}</svg>`;
+const sv=(b,s=34)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${b}</svg>`;
+const SEC={
+registro:sv('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM8 12l2 2 4-4M8 17h8"/>'),
+tablero:sv('<path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><circle cx="12" cy="17" r="1.5" fill="currentColor"/>'),
+cotizador:sv('<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/><path d="M12 13h4M14 11v4"/>'),
+historial:sv('<path d="M4 4v16h16"/><path d="M7 15l4-4 3 3 5-6"/>'),
+simulacion:sv('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 16l3-3 2 2 3-3"/>'),
+supuestos:sv('<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'),
+bell:sv('<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/><path d="M2 8l2-1M22 8l-2-1"/>',30),
+check:sv('<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',30),
+on:sv('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',22),
+off:sv('<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/>',22)};
+const CAKE=`<svg width="230" height="190" viewBox="0 0 230 190" role="img" aria-label="Pastel Imperial de vainilla y frutos rojos">
+<ellipse cx="115" cy="176" rx="100" ry="10" fill="#000" opacity=".12"/>
+<rect x="20" y="160" width="190" height="10" rx="5" fill="#d9b98f"/><rect x="95" y="170" width="40" height="8" fill="#c9a679"/>
+<rect x="30" y="112" width="170" height="50" rx="8" fill="#fbf3e6"/><rect x="30" y="112" width="20" height="50" rx="8" fill="#fff" opacity=".7"/>
+<path d="M30 122c12 10 22-8 34 0s22-8 34 0 22-8 34 0 22-8 34 0 22-8 34 0" stroke="#c9416a" stroke-width="6" fill="none"/>
+<rect x="55" y="70" width="120" height="44" rx="8" fill="#f6e2cf"/><rect x="55" y="70" width="16" height="44" rx="8" fill="#fff" opacity=".6"/>
+<path d="M55 80c10 8 18-6 27 0s18-6 27 0 18-6 27 0 18-6 27 0" stroke="#b8862b" stroke-width="5" fill="none"/>
+<g fill="#d6374f"><circle cx="70" cy="66" r="7"/><circle cx="92" cy="62" r="7"/><circle cx="115" cy="60" r="8"/><circle cx="138" cy="62" r="7"/><circle cx="160" cy="66" r="7"/></g>
+<g fill="#5b2a86"><circle cx="81" cy="64" r="4"/><circle cx="104" cy="60" r="4"/><circle cx="127" cy="60" r="4"/><circle cx="149" cy="64" r="4"/></g>
+<path d="M115 52c-4-10 4-16 8-20" stroke="#3f8a4a" stroke-width="3" fill="none"/><path d="M118 40c6-6 14-4 16 0-6 4-12 4-16 0z" fill="#4fa35c"/>
+<g fill="#fff" opacity=".8"><circle cx="66" cy="63" r="2"/><circle cx="111" cy="56" r="2.5"/><circle cx="156" cy="63" r="2"/></g>
+</svg>`;
+/* --- Sonido (sintetizado, sin archivos) --- */
+let AC=null,sndOn=true;try{sndOn=localStorage.getItem('esperancita-snd')!=='0'}catch(e){}
+function ctx(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,d,type='sine',v=.18,f2){const a=ctx();if(!a)return;const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.linearRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d-.04);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function alarm(){if(!sndOn)return;for(let i=0;i<6;i++){tone(660,i*.5,.25,'square',.12,990);tone(990,i*.5+.25,.25,'square',.12,660)}}
+function warn(){if(!sndOn)return;tone(587,0,.18,'triangle',.2);tone(440,.22,.3,'triangle',.2)}
+function chime(){if(!sndOn)return;tone(784,0,.15,'sine',.2);tone(1047,.15,.3,'sine',.2)}
+function click(){if(!sndOn)return;tone(1200,0,.04,'sine',.08)}
+function ring(){const b=$('#bigAlert');if(!b)return;b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring')}
+function renderSnd(){const b=$('#snd');b.setAttribute('aria-pressed',sndOn);b.innerHTML=(sndOn?SEC.on:SEC.off)+(sndOn?'Sonido activado':'Sonido apagado')}
+$('#snd').addEventListener('click',()=>{sndOn=!sndOn;try{localStorage.setItem('esperancita-snd',sndOn?'1':'0')}catch(e){}renderSnd();if(sndOn)chime()});
+document.addEventListener('click',e=>{if(e.target.id==='playAl'){alarm();ring();return}
+  const a=e.target.closest('#tabs a');if(a){click();if(a.dataset.i==='tablero'){const an=analyze(last());if(an.vt>S.cfg.umbral)setTimeout(()=>{alarm();ring()},150)}}});
+
 /* --- Registro --- */
 function renderReg(){
   const r=last();$('#fFecha').value=iso(new Date());
-  $('#fIns').innerHTML=S.ins.map(x=>`<div><label for="i-${x.id}">${esc(x.n)} <span class="hint">($ por ${esc(x.u)} · estándar ${mx.format(x.p)})</span></label><input type="number" inputmode="decimal" step="0.01" min="0" id="i-${x.id}" value="${r&&r.p[x.id]!=null?r.p[x.id]:x.p}" required></div>`).join('');
+  $('#fIns').innerHTML=S.ins.map(x=>`<div><label for="i-${x.id}" class="ins">${ico(x.id,40)}<span>${esc(x.n)} <span class="hint">($ por ${esc(x.u)} · estándar ${mx.format(x.p)})</span></span></label><input type="number" inputmode="decimal" step="0.01" min="0" id="i-${x.id}" value="${r&&r.p[x.id]!=null?r.p[x.id]:x.p}" required></div>`).join('');
   $('#regInfo').textContent=r?'Último registro: '+fmtD(r.f):'Aún no hay registros.'}
 $('#fReg').addEventListener('submit',e=>{e.preventDefault();
   const f=$('#fFecha').value;if(!f)return;const p={};
@@ -217,20 +275,21 @@ $('#fReg').addEventListener('submit',e=>{e.preventDefault();
   const i=S.regs.findIndex(r=>r.f===f);if(i>=0)S.regs[i]={f,p};else S.regs.push({f,p});
   S.regs.sort((a,b)=>a.f<b.f?-1:1);save();
   const an=analyze(S.regs.find(r=>r.f===f));
-  toast(an.alert?`Registrado. ALERTA en ${an.alerts.length} insumo(s).`:'Registrado. Todo dentro del umbral.');
-  renderAll();location.hash='tablero'});
+  toast(an.vt>S.cfg.umbral?`ALERTA: el costo total subió ${pc(an.vt)}, más del ${S.cfg.umbral} %.`:an.alert?`Registrado. ALERTA en ${an.alerts.length} insumo(s).`:'Registrado. Todo dentro del umbral.');
+  if(an.vt>S.cfg.umbral)alarm();else if(an.alert)warn();else chime();
+  renderAll();location.hash='tablero';setTimeout(ring,60)});
 
 /* --- Tablero --- */
 function renderTab(){
   const r=last(),an=analyze(r),u=S.cfg.umbral;
   $('#tabLead').textContent=r?`Último registro: ${fmtD(r.f)}. Umbral de alerta: ${u} % sobre el costo estándar.`:'Sin registros todavía.';
-  $('#tabAlert').innerHTML=an.alert?`<div class="alert bad" role="alert">⚠ ALERTA: desviación mayor al ${u} % en ${an.alerts.map(x=>esc(x.n)).join(', ')||'el costo total'}. Revisa el cotizador: el precio de venta debe ajustarse.</div>`:`<div class="alert ok">✓ Todos los insumos están dentro del umbral de ${u} %.</div>`;
+  $('#tabAlert').innerHTML=an.alert?`<div class="alert bad" role="alert" id="bigAlert">${SEC.bell}<span>ALERTA: desviación mayor al ${u} % en ${an.alerts.map(x=>esc(x.n)).join(', ')||'el costo total'}.${an.vt>u?` El costo total del pastel subió ${pc(an.vt)}.`:''} Revisa el cotizador: el precio de venta debe ajustarse.</span><button type="button" class="btn2" id="playAl">Sonar alarma</button></div>`:`<div class="alert ok">${SEC.check} Todos los insumos están dentro del umbral de ${u} %.</div>`;
   $('#tabKpi').innerHTML=[
     ['Costo de insumos por pastel (actual)',mx.format(an.act),'Estándar: '+mx.format(an.std)],
     ['Variación total por pastel',pc(an.vt),an.vt>u?'Supera el umbral':'Dentro del umbral'],
     ['Insumos en alerta',an.alerts.length+' de '+S.ins.length,'Excedente por pastel: '+mx.format(Math.max(0,an.act-an.std))]
   ].map(k=>`<div class="card kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="hint">${k[2]}</div></div>`).join('');
-  $('#tabBody').innerHTML=an.rows.map(x=>`<tr class="${x.al?'bad':''}"><td><b>${esc(x.n)}</b> <span class="hint">(${x.q} ${esc(x.u)})</span></td><td class="num">${mx.format(x.p)}</td><td class="num">${mx.format(x.a)}</td><td class="num"><b>${pc(x.v)}</b></td><td class="num">${mx.format(x.imp)}</td><td>${x.al?`<span class="st bad">ALERTA: desviación mayor al ${u} %</span>`:'<span class="st ok">Dentro del umbral</span>'}</td></tr>`).join('')}
+  $('#tabBody').innerHTML=an.rows.map(x=>`<tr class="${x.al?'bad':''}"><td><span class="ins">${ico(x.id,36)}<span><b>${esc(x.n)}</b> <span class="hint">(${x.q} ${esc(x.u)})</span></span></span></td><td class="num">${mx.format(x.p)}</td><td class="num">${mx.format(x.a)}</td><td class="num"><b>${pc(x.v)}</b></td><td class="num">${mx.format(x.imp)}</td><td>${x.al?`<span class="st bad">ALERTA: desviación mayor al ${u} %</span>`:'<span class="st ok">Dentro del umbral</span>'}</td></tr>`).join('')}
 
 /* --- Cotizador --- */
 function renderCot(){
@@ -238,17 +297,17 @@ function renderCot(){
   const cs=an.std+o,ca=an.act+o,exc=Math.max(0,an.act-an.std),nuevo=d.pv+exc;
   $('#cotLead').textContent=`Utilidad fija por pastel: ${mx.format(d.up)} (utilidad anual de ${mx0.format(S.cfg.util)} entre unos ${Math.round(d.pm)} pasteles al mes). Si hay alerta, el precio solo sube lo que subió el costo.`;
   const R=(a,b,c,t)=>`<tr${t?' style="font-weight:800"':''}><td>${a}</td><td class="num">${b}</td><td class="num">${c}</td></tr>`;
-  $('#cotBody').innerHTML=an.rows.map(x=>R(`${esc(x.n)} <span class="hint">${x.q} ${esc(x.u)}</span>`,mx.format(x.q*x.p),`<span style="color:${x.al?'var(--bad)':'inherit'}">${mx.format(x.q*x.a)}</span>`)).join('')
+  $('#cotBody').innerHTML=an.rows.map(x=>R(`<span class="ins">${ico(x.id,30)}<span>${esc(x.n)} <span class="hint">${x.q} ${esc(x.u)}</span></span></span>`,mx.format(x.q*x.p),`<span style="color:${x.al?'var(--bad)':'inherit'}">${mx.format(x.q*x.a)}</span>`)).join('')
    +R('Materia prima',mx.format(an.std),mx.format(an.act),1)+R('Mano de obra e indirectos',mx.format(o),mx.format(o))
    +R('Costo de producción',mx.format(cs),mx.format(ca),1)+R('Utilidad',mx.format(d.up),mx.format(an.alert?d.up:d.pv-ca))
    +R('Precio de venta',mx.format(d.pv),mx.format(an.alert?nuevo:d.pv),1);
-  $('#cotSide').innerHTML=an.alert?`<div class="alert bad" style="font-size:16px">⚠ ALERTA: desviación mayor al ${S.cfg.umbral} %</div>
+  $('#cotSide').innerHTML=an.alert?`<div class="alert bad" style="font-size:16px">${SEC.bell} ALERTA: desviación mayor al ${S.cfg.umbral} %</div>
     <div class="qrow"><span>Precio anterior</span><span class="num old">${mx.format(d.pv)}</span></div>
     <div class="qrow"><span>Excedente de costo agregado</span><span class="num" style="color:var(--bad)">+ ${mx.format(exc)}</span></div>
     <div class="qrow"><span>Utilidad que se conserva</span><span class="num">${mx.format(d.up)}</span></div>
     <div class="l" style="margin-top:16px;font-weight:700">Nuevo precio sugerido por pastel</div><div class="price">${mx.format(nuevo)}</div>
     <p class="hint">Aplica a cotizaciones futuras. Sin el ajuste, cada pastel dejaría ${mx.format(d.up-exc)} de utilidad en lugar de ${mx.format(d.up)}.</p>`
-   :`<div class="alert ok" style="font-size:16px">✓ Sin alerta: se mantiene el precio</div><div class="l" style="font-weight:700">Precio de venta por pastel</div><div class="price">${mx.format(d.pv)}</div><p class="hint">Costo dentro del umbral de ${S.cfg.umbral} %.</p>`}
+   :`<div class="alert ok" style="font-size:16px">${SEC.check} Sin alerta: se mantiene el precio</div><div class="l" style="font-weight:700">Precio de venta por pastel</div><div class="price">${mx.format(d.pv)}</div><p class="hint">Costo dentro del umbral de ${S.cfg.umbral} %.</p>`}
 
 /* --- Historial --- */
 let hidden=new Set();
@@ -290,13 +349,13 @@ function renderSim(){
   $('#simBars').innerHTML=Array.from({length:n},(_,i)=>{const s=sinM*(i+1),k=conM*(i+1);return`<div class="bm"><b>${MESES[i]}</b><div><div class="bt b1" style="width:${s/max*100}%">${mx0.format(s)}</div><div class="bt b2" style="width:${k/max*100}%">${mx0.format(k)}</div></div></div>`}).join('');
   $('#simConcl').textContent=a<=u?`Con un alza de ${a} % el costo no rebasa el umbral; el sistema no dispara alerta y ambas rutas pierden lo mismo.`
    :`Sin control, un alza de ${a} % borra ${mx0.format(sin)} en ${n} meses. Con la alerta al ${u} %, la pérdida se limita a ${mx0.format(con)} y se ahorran ${mx0.format(ah)}: la inversión de ${mx0.format(c.inv)} se paga ${Math.floor(veces)} veces.`}
-['#sAlza','#sUmb'].forEach(s=>$(s).addEventListener('input',renderSim));
+let wasOver=null;['#sAlza','#sUmb'].forEach(s=>$(s).addEventListener('input',()=>{renderSim();const o=+$('#sAlza').value>+$('#sUmb').value;if(wasOver===false&&o)warn();wasOver=o}));
 
 /* --- Supuestos --- */
 const CF=[['gasto','Gasto mensual en insumos ($)'],['dias','Días laborales al mes'],['util','Utilidad anual esperada ($)'],['umbral','Umbral de alerta (%)'],['inv','Inversión en el sistema ($, pago único)'],['otros','Mano de obra e indirectos por pastel ($)'],['meses','Meses simulados (julio en adelante)']];
 function renderSup(){
   $('#supCfg').innerHTML=CF.map(([k,l])=>`<div><label for="c-${k}">${l}</label><input type="number" step="any" min="0" id="c-${k}" value="${S.cfg[k]}" required></div>`).join('');
-  $('#supIns').innerHTML=S.ins.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td><input type="number" step="any" min="0" id="q-${x.id}" value="${x.q}" aria-label="Cantidad de ${esc(x.n)}"></td><td>${esc(x.u)}</td><td><input type="number" step="any" min="0" id="p-${x.id}" value="${x.p}" aria-label="Precio estándar de ${esc(x.n)}"></td><td class="num">${mx.format(x.q*x.p)}</td></tr>`).join('');
+  $('#supIns').innerHTML=S.ins.map(x=>`<tr><td><span class="ins">${ico(x.id,36)}<b>${esc(x.n)}</b></span></td><td><input type="number" step="any" min="0" id="q-${x.id}" value="${x.q}" aria-label="Cantidad de ${esc(x.n)}"></td><td>${esc(x.u)}</td><td><input type="number" step="any" min="0" id="p-${x.id}" value="${x.p}" aria-label="Precio estándar de ${esc(x.n)}"></td><td class="num">${mx.format(x.q*x.p)}</td></tr>`).join('');
   const d=derived();
   $('#supDer').innerHTML=`<div class="grid g3">${[['Costo estándar de insumos por pastel',mx.format(d.std)],['Gasto diario en insumos',mx.format(S.cfg.gasto/S.cfg.dias)],['Pasteles al mes (aprox.)',Math.round(d.pm)],['Utilidad por pastel',mx.format(d.up)],['Precio de venta estándar',mx.format(d.pv)]].map(k=>`<div class="kpi"><div class="l">${k[0]}</div><div class="v" style="font-size:28px">${k[1]}</div></div>`).join('')}</div>`}
 $('#fSup').addEventListener('submit',e=>{e.preventDefault();
@@ -315,6 +374,8 @@ function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'tablero';
   if(v==='historial')requestAnimationFrame(draw);window.scrollTo(0,0)}
 function renderAll(){renderReg();renderTab();renderCot();renderHis();renderSim();renderSup()}
 window.addEventListener('hashchange',route);
+document.querySelectorAll('[data-i]').forEach(el=>{if(!el.dataset.done&&SEC[el.dataset.i]){el.insertAdjacentHTML('afterbegin',el.tagName==='A'?SEC[el.dataset.i].replace(/width="34" height="34"/,'width="22" height="22"'):SEC[el.dataset.i]);el.dataset.done=1}});
+$('#cake').innerHTML=CAKE;renderSnd();
 load();$('#sAlza').value=10;$('#sUmb').value=S.cfg.umbral;renderAll();route();
 }
 </script>
